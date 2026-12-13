@@ -50,8 +50,13 @@ PY
 
 # BusyBox is built from public source; no private binary payload is required.
 archive=build/busybox-1.36.1.tar.bz2
+# Vendored copy first: busybox.net is not reliably reachable from CI runners.
+if [[ ! -f "$archive" && -f vendor/busybox-1.36.1.tar.bz2 ]]; then
+    cp vendor/busybox-1.36.1.tar.bz2 "$archive"
+fi
 if [[ ! -f "$archive" ]]; then
-    curl --fail --location --output "$archive.part" \
+    curl --fail --location --retry 3 --connect-timeout 20 \
+        --output "$archive.part" \
         https://busybox.net/downloads/busybox-1.36.1.tar.bz2
     mv "$archive.part" "$archive"
 fi
