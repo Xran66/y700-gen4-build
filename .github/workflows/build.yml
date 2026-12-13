@@ -96,7 +96,8 @@ jobs:
           ccache --version | head -1
 
       - name: Restore ccache
-        uses: actions/cache@v4
+        id: ccache
+        uses: actions/cache/restore@v4
         with:
           path: ~/.ccache
           # New key every run (caches are immutable), restore-keys grab the
@@ -130,6 +131,16 @@ jobs:
         run: |
           chmod +x scripts/pack-boot.sh
           bash scripts/pack-boot.sh artifacts/Image artifacts/boot-signed.img
+
+      # Saved unconditionally: a build that fails at the last step is exactly
+      # the one whose compiled objects are worth keeping for the next attempt.
+      - name: Save ccache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.ccache
+          key: ${{ steps.ccache.outputs.cache-primary-key }}
+
 
       - name: Report
         if: always()

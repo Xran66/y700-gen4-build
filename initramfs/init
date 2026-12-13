@@ -19,7 +19,15 @@ say() {
 fail() {
     say "rootfs handoff FAILED: $*"
     say "starting USB serial rescue shell on ttyGS0"
-    "$BB" sh /bin/rescue >&2 2>&1
+    if "$BB" sh /bin/rescue; then
+        say "rescue shell running; staying put"
+        while :; do "$BB" sleep 3600; done
+    fi
+    # No serial console either: reboot so the slot retry counter drains and
+    # the bootloader eventually falls back to the other slot on its own.
+    say "no rescue console; rebooting in 180s"
+    "$BB" sleep 180
+    "$BB" reboot -f
     while :; do "$BB" sleep 3600; done
 }
 
@@ -29,11 +37,13 @@ say "init start"
 "$BB" mount -t devtmpfs devtmpfs /dev || fail "mount devtmpfs"
 say "proc/sys/dev mounted"
 
-# Get the serial console up before anything can go wrong.
-if "$BB" sh /bin/rescue setup 2>&1 | while read -r line; do say "gadget: $line"; done; then
+# Get the serial console up before anything can go wrong. Capture the output
+# rather than piping it: the exit status of a pipeline is the last command's,
+# so `... | while read` would always report success.
+if "$BB" sh /bin/rescue setup >/tmp/gadget.log 2>&1; then
     say "gadget ready"
 else
-    say "gadget FAILED (no serial console)"
+    say "gadget FAILED: $("$BB" tr '\n' ' ' </tmp/gadget.log)"
 fi
 
 selector=PARTLABEL=rootfs
