@@ -121,6 +121,18 @@ sources/kernel/scripts/config --file build/kernel/.config \
 if [[ "$ALLOW_MISSING_FIRMWARE" == 1 ]]; then
     sources/kernel/scripts/config --file build/kernel/.config --set-str EXTRA_FIRMWARE ""
 fi
+# Make this a Qualcomm-only kernel. The upstream config enables 207 arm64
+# platforms, so a plain build spends most of its time on Renesas/Rockchip/
+# Exynos/Sunxi drivers that cannot run here. Set TRIM_PLATFORMS=0 to keep the
+# stock symbol set.
+if [[ "${TRIM_PLATFORMS:-1}" == 1 && -f configs/trim-platforms.txt ]]; then
+    while read -r symbol; do
+        case "$symbol" in ''|'#'*) continue ;; esac
+        sources/kernel/scripts/config --file build/kernel/.config --disable "$symbol"
+    done < configs/trim-platforms.txt
+    echo "trimmed non-Qualcomm platforms and unused filesystems"
+fi
+
 make -C sources/kernel O="$PROJECT/build/kernel" ARCH=arm64 LLVM=1 olddefconfig
 make -C sources/kernel O="$PROJECT/build/kernel" ARCH=arm64 LLVM=1 \
     -j"${JOBS:-12}" Image qcom/sm8750-lenovo-elden.dtb

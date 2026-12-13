@@ -1,0 +1,59 @@
+# Subsystems disabled before olddefconfig to make this a Qualcomm-only kernel.
+#
+# The upstream config is a full arm64 multi-platform defconfig: 207 ARCH_*
+# platforms are enabled, so a build compiles Renesas/Rockchip/Exynos/Sunxi
+# pinctrl, clock, DRM and media drivers that cannot run on SM8750. That is
+# where most of the ~60 minute build time goes.
+#
+# One symbol per line; blank lines and '#' comments are ignored.
+
+# --- other SoC platforms ---
+ARCH_ACTIONS
+ARCH_AIROHA
+ARCH_ALPHA
+ARCH_APPLE
+ARCH_BERLIN
+ARCH_BCM
+ARCH_BCM2835
+ARCH_BCM_IPROC
+ARCH_BCMBCA
+ARCH_BRCMSTB
+ARCH_CIX
+ARCH_EXYNOS
+ARCH_HISI
+ARCH_K3
+ARCH_LAYERSCAPE
+ARCH_LG1K
+ARCH_MARVELL
+ARCH_MEDIATEK
+ARCH_MESON
+ARCH_MICROCHIP
+ARCH_MSTARV7
+ARCH_MXC
+ARCH_NPCM
+ARCH_NUVOTON
+ARCH_REALTEK
+ARCH_RENESAS
+ARCH_ROCKCHIP
+ARCH_SOPHGO
+ARCH_SPRD
+ARCH_STM32
+ARCH_SYNQUACER
+ARCH_TEGRA
+ARCH_THUNDER
+ARCH_THUNDER2
+ARCH_UNIPHIER
+ARCH_VEXPRESS
+ARCH_VIRT
+ARCH_VISCONTI
+ARCH_ZYNQMP
+
+# --- filesystems this tablet will never mount ---
+BTRFS_FS
+XFS_FS
+GFS2_FS
+OCFS2_FS
+NILFS2_FS
+REISERFS_FS
+JFS_FS
+UBIFS_FS
