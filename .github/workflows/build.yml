@@ -62,18 +62,23 @@ jobs:
           ld.lld --version
           llvm-ar --version | head -1
 
-      - name: mkbootimg
+      # The Debian/Ubuntu 'mkbootimg' package is a wrapper that imports the
+      # 'gki' helper package and dies with ModuleNotFoundError. Always use
+      # AOSP's self-contained python tool instead.
+      - name: mkbootimg + avbtool (AOSP)
         run: |
           set -e
-          if ! command -v mkbootimg >/dev/null; then
-            sudo apt-get install -y -qq mkbootimg || true
-          fi
-          if ! command -v mkbootimg >/dev/null; then
-            git clone --depth 1 \
-              https://android.googlesource.com/platform/system/tools/mkbootimg \
-              /opt/mkbootimg
-            sudo ln -sf /opt/mkbootimg/mkbootimg.py /usr/local/bin/mkbootimg
-          fi
+          mkdir -p build/tools
+          git clone --depth 1 \
+            https://android.googlesource.com/platform/system/tools/mkbootimg \
+            build/tools/mkbootimg
+          git clone --depth 1 https://android.googlesource.com/platform/external/avb \
+            build/tools/avb
+          sudo tee /usr/local/bin/mkbootimg >/dev/null <<'EOF'
+          #!/bin/sh
+          exec python3 "$GITHUB_WORKSPACE/build/tools/mkbootimg/mkbootimg.py" "$@"
+          EOF
+          sudo chmod +x /usr/local/bin/mkbootimg
           mkbootimg --help | head -2
 
       - name: Fetch pinned kernel source
@@ -86,6 +91,11 @@ jobs:
         run: |
           chmod +x scripts/build-boot.sh
           bash scripts/build-boot.sh
+
+      - name: Sign boot.img with the device-trusted testkey
+        run: |
+          chmod +x scripts/pack-boot.sh
+          bash scripts/pack-boot.sh artifacts/Image artifacts/boot-signed.img
 
       - name: Report
         if: always()
