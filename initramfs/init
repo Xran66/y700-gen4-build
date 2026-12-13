@@ -80,6 +80,15 @@ done
 [ -n "$root_device" ] || fail "rootfs partition not found ($selector)"
 say "rootfs device: $root_device"
 
+# ext4 cannot be checked while mounted, and a filesystem left with errors
+# remounts read-only with no way back from the running system. Repair it here
+# when the command line asks for it.
+if "$BB" grep -qw y700.fsck /proc/cmdline; then
+    say "fsck $root_device (y700.fsck)"
+    /bin/e2fsck -fy "$root_device" >/dev/tty0 2>&1
+    say "fsck finished: exit $?"
+fi
+
 root_parent=$("$BB" dirname "$("$BB" readlink -f "$root_node")")
 root_parent=${root_parent##*/}
 

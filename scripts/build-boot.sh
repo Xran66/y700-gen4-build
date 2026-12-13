@@ -90,6 +90,7 @@ make -C sources/busybox O="$PROJECT/build/busybox" ARCH=arm64 \
     CROSS_COMPILE=aarch64-linux-gnu- -j"${JOBS:-12}" busybox
 export BUSYBOX="$PROJECT/build/busybox/busybox"
 export FIRMWARE_DIR="$PROJECT/inputs/firmware"
+export RESCUE_DIR="$PROJECT/vendor/initramfs-rescue"
 
 initramfs_list=configs/initramfs.list
 if [[ "$ALLOW_MISSING_FIRMWARE" == 1 && -s build/missing-firmware.txt ]]; then
