@@ -16,6 +16,8 @@ on:
     paths:
       - 'scripts/**'
       - 'configs/**'
+      - 'patches/**'
+      - 'initramfs/**'
       - '.github/workflows/**'
 
 concurrency:
