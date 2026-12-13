@@ -1,0 +1,15 @@
+--- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
++++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+@@ -486,6 +486,12 @@
+ 	sound {
+ 		compatible = "qcom,sm8750-sndcard", "qcom,sm8450-sndcard";
+ 		model = "Lenovo-Y700-Gen4";
++		/* The card needs a topology file this unit does not carry, and its
++		 * failed probe leaves the ADSP audio graph half initialised; the
++		 * first suspend then makes the ADSP assert and the whole machine
++		 * goes down. Keep the card out until the topology exists.
++		 */
++		status = "disabled";
+ 		pinctrl-names = "default";
+ 		pinctrl-0 = <&secondary_mi2s_default>;
+ 		widgets = "Speaker", "Left Speaker", "Speaker", "Right Speaker";
