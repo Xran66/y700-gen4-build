@@ -81,16 +81,12 @@ done
 [ -n "$root_device" ] || fail "rootfs partition not found ($selector)"
 say "rootfs device: $root_device"
 
-# ext4 cannot be checked while mounted, and a filesystem left with errors
-# remounts read-only with no way back from the running system. Repair it here
-# when the command line asks for it.
 # ext4 cannot be checked while mounted, and a filesystem that hit an error
-# remounts read-only with no way back from the running system. Repair it here,
-# before the mount, and keep the result in the kernel log where it survives.
+# remounts read-only with no way back from the running system. Repair it
+# here, before the mount, and keep the result where it survives: kmsg.
 say "fsck start on $root_device"
 /bin/e2fsck -fy "$root_device" >/dev/kmsg 2>&1
 say "fsck exit $?"
-fi
 
 root_parent=$("$BB" dirname "$("$BB" readlink -f "$root_node")")
 root_parent=${root_parent##*/}
