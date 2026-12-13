@@ -1,0 +1,40 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Bring up a CDC-ACM USB gadget so a failed rootfs handoff can still be
+# debugged from the PC's COM port. Exits non-zero if the gadget cannot be
+# created (kernel without CONFIG_USB_CONFIGFS / CONFIG_USB_CONFIGFS_ACM).
+BB=/bin/busybox
+G=/sys/kernel/config/usb_gadget/y700
+
+[ -d /sys/kernel/config/usb_gadget ] || \
+    "$BB" mount -t configfs none /sys/kernel/config 2>/dev/null
+[ -d /sys/kernel/config/usb_gadget ] || { echo "configfs usb_gadget missing" >&2; exit 1; }
+
+mkdir -p "$G"
+echo 0x1d6b > "$G/idVendor"
+echo 0x0104 > "$G/idProduct"
+mkdir -p "$G/strings/0x409"
+echo "Y700RESCUE" > "$G/strings/0x409/serialnumber"
+echo "Lenovo" > "$G/strings/0x409/manufacturer"
+echo "Y700 rescue" > "$G/strings/0x409/product"
+mkdir -p "$G/configs/c.1/strings/0x409"
+echo "acm" > "$G/configs/c.1/strings/0x409/configuration"
+echo 250 > "$G/configs/c.1/MaxPower"
+mkdir -p "$G/functions/acm.GS0" || { echo "ACm function unavailable" >&2; exit 1; }
+ln -sf "$G/functions/acm.GS0" "$G/configs/c.1/"
+
+UDC=$("$BB" ls /sys/class/udc 2>/dev/null | head -1)
+[ -n "$UDC" ] || { echo "no UDC" >&2; exit 1; }
+echo "$UDC" > "$G/UDC"
+
+i=0
+while [ ! -c /dev/ttyGS0 ] && [ "$i" -lt 30 ]; do
+    "$BB" sleep 1
+    i=$((i + 1))
+done
+[ -c /dev/ttyGS0 ] || { echo "ttyGS0 never appeared" >&2; exit 1; }
+
+echo "rescue shell on /dev/ttyGS0 (115200 8N1)" >&2
+"$BB" setsid "$BB" sh -i <"/dev/ttyGS0" >"/dev/ttyGS0" 2>&1 &
+"$BB" sleep 1
+exit 0

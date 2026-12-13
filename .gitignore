@@ -1,5 +1,6 @@
 /build/
-/inputs/
+/inputs/*
+!/inputs/firmware/
 /artifacts/
 /sources/
 __pycache__/

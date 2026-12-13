@@ -1,12 +1,19 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
-# Mount only the dedicated rootfs partition, then hand off to its init.
+# Mount the rootfs partition, then hand off to its init.
+#
+# Local change vs upstream: the rootfs partition may be named either 'rootfs'
+# (dedicated partition, as upstream expects) or 'userdata' (this tablet has no
+# free space left in the GPT, so Android's userdata partition is reused).
+# On failure the USB gadget is brought up and a shell is offered over the
+# CDC-ACM port instead of just hanging, so a headless boot stays debuggable.
 export PATH=/bin:/sbin
 BB=/bin/busybox
 
 fail() {
     echo "Rootfs handoff failed: $*" >&2
-    echo "No recovery writes or automatic reboot will be attempted." >&2
+    echo "Bringing up USB serial rescue shell; no reboot will be attempted." >&2
+    "$BB" sh /bin/rescue >&2 2>&1
     while :; do "$BB" sleep 3600; done
 }
 
@@ -18,10 +25,6 @@ selector=PARTLABEL=rootfs
 for option in $("$BB" cat /proc/cmdline); do
     case "$option" in root=*) selector=${option#root=} ;; esac
 done
-case "$selector" in
-    PARTLABEL=rootfs|PARTUUID=*) ;;
-    *) fail "use root=PARTLABEL=rootfs or root=PARTUUID=<rootfs UUID>" ;;
-esac
 
 root_device=
 for attempt in $("$BB" seq 1 60); do
@@ -36,19 +39,19 @@ for attempt in $("$BB" seq 1 60); do
     matches=0
     for node in /sys/class/block/sd*; do
         [ -f "$node/partition" ] || continue
-        "$BB" grep -qx 'PARTNAME=rootfs' "$node/uevent" || continue
-        if [ "$selector" != PARTLABEL=rootfs ]; then
-            "$BB" grep -qxF "$selector" "$node/uevent" || continue
+        if ! "$BB" grep -qx 'PARTNAME=rootfs' "$node/uevent" &&
+           ! "$BB" grep -qx 'PARTNAME=userdata' "$node/uevent"; then
+            continue
         fi
         root_device=/dev/${node##*/}
         root_node=$node
         matches=$((matches + 1))
     done
-    [ "$matches" -le 1 ] || fail "ambiguous rootfs partition"
+    [ "$matches" -le 1 ] || fail "ambiguous rootfs partition ($selector)"
     [ "$matches" -eq 0 ] || break
     "$BB" sleep 1
 done
-[ -n "$root_device" ] || fail "rootfs partition not found"
+[ -n "$root_device" ] || fail "rootfs partition not found ($selector)"
 root_parent=$("$BB" dirname "$("$BB" readlink -f "$root_node")")
 root_parent=${root_parent##*/}
 

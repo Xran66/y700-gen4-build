@@ -1,49 +1,24 @@
 {
   "files": [
     {
-      "path": "awinic/y700-gen4-haptic.bin",
-      "size": 1065,
-      "sha256": "64e86edba26029de2954e6ea23315b44ad6d5f53c1782be7eeef5d58f97d6ff1"
-    },
-    {
-      "path": "awinic/y700-gen4-speakers.bin",
-      "size": 1792,
-      "sha256": "02c416da58c4de9353559be3f77de45041357f4d1d9693067497dbfe3b0a8a07"
-    },
-    {
-      "path": "qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin",
-      "size": 6012,
-      "sha256": "33288df358504392dcc1d70ebdff4dc7a9ec8f9936edb30a65b3faa88a2000ef"
-    },
-    {
       "path": "qcom/gen80000_gmu.bin",
-      "size": 88892,
-      "sha256": "baf17185c08c130afa962388a391544f78e7601d19a1b82acb5fcd67da44ef3b"
+      "size": 88896,
+      "sha256": "1ad8175e6cd01ea76c64d20b83600038c52dd29844b48d57b11b769b038863a5"
     },
     {
       "path": "qcom/gen80000_sqe.fw",
-      "size": 110580,
-      "sha256": "0f2e4bf9319c96cc292689ff3e786786af4e616582817f05d2f39f1bcbd1c7a7"
+      "size": 111892,
+      "sha256": "9c8f009bea112d7c06dd2ccb67e889999459e53b92f0f4859f5ea0db067ad6b5"
     },
     {
       "path": "qcom/gen80000_aqe.fw",
-      "size": 25044,
-      "sha256": "67562ad5baae3a133c92a6e48a9d1b1a9a867fe2f85b49324e244e963f3b89c5"
+      "size": 25340,
+      "sha256": "f04cb97e1e629b9003a26c5670b8f7e5b7bfeca95d35b2abd581fd8672efed20"
     },
     {
       "path": "qcom/sm8750/gen80000_zap.mbn",
       "size": 12088,
-      "sha256": "967dc38178a3640027610a9ecf703f043f95a2373bd8fb7bcd274bb494bce57f"
-    },
-    {
-      "path": "regulatory.db",
-      "size": 6380,
-      "sha256": "2fb33ca0074db573e05ef7dd50bb45b63c0ff98b7e852e1105ebad536fae8e6b"
-    },
-    {
-      "path": "regulatory.db.p7s",
-      "size": 1085,
-      "sha256": "c941c08f51c93e46722293b85631604c3740d86c3de0c75f79aef50d2e919179"
+      "sha256": "cfb1b886a0e732eed86c908ef28525f08e1c25ee9bbd5df5a4f622430bf3a9d9"
     },
     {
       "path": "ath12k/PEACH/hw2.0/amss.bin",
@@ -81,24 +56,14 @@
       "sha256": "94251904525f36f69092db8abde1f5198bd32c8c5fa482448e7076e0e3bc0eab"
     },
     {
-      "path": "qca/brhbtfw20.tlv",
-      "size": 219296,
-      "sha256": "837aea39d33e95a4ba272ef2a2306e5ecf9848853332d2f7b8002901d6af771d"
-    },
-    {
-      "path": "qca/brhbtnv20.bin",
-      "size": 13319,
-      "sha256": "f91354b0872f1f7680142df6852b2c8e67e3151ee2ad406b3d183a2fb539702e"
-    },
-    {
       "path": "novatek_ts_csot_3k_fw.bin",
       "size": 253952,
-      "sha256": "2816dba47ed7dc695622b548305408dbf1b671d341074f138e9c65b0de6384c7"
+      "sha256": "413216d0e8738078414fa681262439ab6d1c181f02974215e0394f102fcc08dc"
     },
     {
       "path": "qcom/sm8750/adsp.b00",
-      "size": 1844,
-      "sha256": "9b2665d0bc2da7b0ad97c7f79ce1cab0b9e42730d2aab4536b431901157ad059"
+      "size": 1876,
+      "sha256": "56ad8f4832b9b0309baa6aaa026fd9527023bef64f7a720348450bcbc3f931d5"
     },
     {
       "path": "qcom/sm8750/adsp.b01",
@@ -108,7 +73,7 @@
     {
       "path": "qcom/sm8750/adsp.b02",
       "size": 38924,
-      "sha256": "a8b81e75e9e6fbc65a9fec888f9ef8997aaa7590eec82d55cef340681dca03e3"
+      "sha256": "d8c96661ee02c2cb3fbca22a396396968690c8cdb77368bcfa0b4e4999f3ec1e"
     },
     {
       "path": "qcom/sm8750/adsp.b03",
@@ -128,7 +93,7 @@
     {
       "path": "qcom/sm8750/adsp.b06",
       "size": 196608,
-      "sha256": "67504154a93ea7401f084ebbc40f6fd84fbae005e623e41fa7981af3fc9e3253"
+      "sha256": "fc407dbe1284ffd737cd9a88a1dcefad7bc3a6073e1c6e33bbc3cefe4180f698"
     },
     {
       "path": "qcom/sm8750/adsp.b07",
@@ -142,13 +107,13 @@
     },
     {
       "path": "qcom/sm8750/adsp.b09",
-      "size": 3106260,
-      "sha256": "84e55473d8aa5db5325b99d96dd7d720ae6b0c4a44bed7657962af953786ce3a"
+      "size": 3106356,
+      "sha256": "d184a3232e551a30c277175a2d3a60282278e174b50d0d925de04f8ee9ba7c34"
     },
     {
       "path": "qcom/sm8750/adsp.b10",
-      "size": 264116,
-      "sha256": "42cd3528471a06053964c21a51b6088ed8940b31124cfa52f5688c6bc6a29010"
+      "size": 264100,
+      "sha256": "9075a91528f533d9896b4e9b56b9a311b214570d29eb6994400e4f530b8885d2"
     },
     {
       "path": "qcom/sm8750/adsp.b11",
@@ -168,52 +133,52 @@
     {
       "path": "qcom/sm8750/adsp.b14",
       "size": 250024,
-      "sha256": "8e51767bb9f55b8d0af46873e2f31d2f713f9edf6d699588492f55105245459b"
+      "sha256": "00f94bf7e27f2e8049c1b1fc645dd2fc2d4e49c111e542a219ff2e19fcbcadda"
     },
     {
       "path": "qcom/sm8750/adsp.b15",
       "size": 162048,
-      "sha256": "ecb4016d77027526500f35029f4c0505b5d7009e249cd074707de1addf824194"
+      "sha256": "cb441e18931f64f7771e506c0b571c615a21394637b465684fac7c40a2740d06"
     },
     {
       "path": "qcom/sm8750/adsp.b16",
       "size": 479232,
-      "sha256": "616fd27c4368d516656da75c9f8c3ca7ea9f822b7f7371b479919ad3ca5254b4"
+      "sha256": "b331e6ea103ec0938fa2af1602ab38c964fff51174428243af2cf59b834a7d91"
     },
     {
       "path": "qcom/sm8750/adsp.b17",
-      "size": 2778308,
-      "sha256": "5d34a312b9725878a14847bcebdbd43c197c3e31559ad27efca7baa33051e8f5"
+      "size": 2782788,
+      "sha256": "dd3a8a7426dc4a8c66b595506d529b8048c24101e26707f5a8fe180fed33e376"
     },
     {
       "path": "qcom/sm8750/adsp.b18",
-      "size": 27536,
-      "sha256": "77a6642aa9ae0cede1e35e1a4b01076d36feb34e3d17e05eeead9044125fa60e"
+      "size": 27544,
+      "sha256": "e8f2e32c2eb17fac657afc8a0d36f963db21c008dc5afa8416e8c93088b22e19"
     },
     {
       "path": "qcom/sm8750/adsp.b19",
       "size": 272,
-      "sha256": "8c53de4e118f3d2984b51095fc521df2a9f6db511bf36f757cf36741c60cbd3a"
+      "sha256": "91fef43d32665f44c69c27b030291fd9a37502b57833c283f49587e29857b007"
     },
     {
       "path": "qcom/sm8750/adsp.b20",
-      "size": 383733,
-      "sha256": "6223f0c8d86d7e22e8be416a3756fb15b27451feb061e65f224f7b0da356cad4"
+      "size": 384125,
+      "sha256": "6b77ad4c6589cf91526f632d2be2772aac53f298c7372d2f101fc738853b8ade"
     },
     {
       "path": "qcom/sm8750/adsp.b21",
-      "size": 1024000,
-      "sha256": "c3eda2c95b4c8e528a85538706ffe23c3ee74399e6028d1b34648d4012ff7242"
+      "size": 1019904,
+      "sha256": "5a9f9b69ba3a3ace3a7531172bc90ac9817cbdae51281c1d5fb729f754fca1b2"
     },
     {
       "path": "qcom/sm8750/adsp.b22",
-      "size": 1358684,
-      "sha256": "c30ceb56cebdd324a9dedbade1f251d893ecf066bf7dc5e8987975c8b0bd7d8d"
+      "size": 1358844,
+      "sha256": "83f97a7db42dfddedb49cdb3360de04035ffdae75e65a104a19772074ee47611"
     },
     {
       "path": "qcom/sm8750/adsp.b23",
       "size": 30049,
-      "sha256": "afd9c22a4b636ccef40ecdeae559e2807ecbb6a5a58a7e13779796070883bce2"
+      "sha256": "83433792284ed9623fb9cb32bcf9cccf790a6b4d76507ef09639c474d7ad3197"
     },
     {
       "path": "qcom/sm8750/adsp.b24",
@@ -227,93 +192,88 @@
     },
     {
       "path": "qcom/sm8750/adsp.b26",
-      "size": 82,
-      "sha256": "673ae1418e8fc325bc5cd0322014d549976fbc0e0f2df9e37ecf8f4faad2095a"
+      "size": 131072,
+      "sha256": "a164cbc51b11a18852aedb8425c768c206c2b411bb5ad0942ac45f4cbef24b29"
     },
     {
       "path": "qcom/sm8750/adsp.b27",
-      "size": 67864,
-      "sha256": "c2b80f7c8107b12289bf4bf7a3e0c5f98f9f3dd735826e46c5f92a044025cc54"
+      "size": 2703288,
+      "sha256": "a75be8c6aac7ce1453ae1145054fab40555370b40273e5318df2c04c6355a75e"
     },
     {
       "path": "qcom/sm8750/adsp.b28",
-      "size": 2658616,
-      "sha256": "3bcc4a908a328e8248c2ec062b1cfab9c6c5179aab312de2dd03b728aa8ce451"
-    },
-    {
-      "path": "qcom/sm8750/adsp.b29",
       "size": 475140,
-      "sha256": "892e99c57b50b67f9e2ea2297b16f07f9d717c8add9bc3511258bcc9dabfd1eb"
+      "sha256": "ee0bdc5f89b0703453d2c6ce8c84a0481d8e22765e7103f93098f3ec490711e7"
     },
     {
       "path": "qcom/sm8750/adsp.b31",
-      "size": 592,
-      "sha256": "436cdafe2ba672d46d7661c1376a7cffc99b0e85c69ed2e7ad857c1ab3a7d283"
-    },
-    {
-      "path": "qcom/sm8750/adsp.b32",
       "size": 13592,
       "sha256": "cd74aa06a904e086702a012a3bf7b1c1dd47ca1d180ab98e5109e7f762c39a02"
     },
     {
-      "path": "qcom/sm8750/adsp.b33",
+      "path": "qcom/sm8750/adsp.b32",
       "size": 36312,
-      "sha256": "4fbf95e899ee39b7e7481ccaef6ddd4944885f57492082cfcb6516139090036c"
+      "sha256": "94bf7438266002e601b6b0bd5eb1789c0c57c4e9ba5408d9f97b275cf1f42880"
+    },
+    {
+      "path": "qcom/sm8750/adsp.b33",
+      "size": 475028,
+      "sha256": "8772b2cd42b73c8a33c1c1ea53db5e5da6809e4555c31c4c162097196fa77f12"
     },
     {
       "path": "qcom/sm8750/adsp.b34",
-      "size": 419756,
-      "sha256": "691077e770d8c8d971b53f8d1c040404d1bb9be58666b22010d5042c47aa030b"
+      "size": 172677,
+      "sha256": "aa0d20d72b4903e856aefa7e7c541797b68fff9de1457f5312ba4fd1a5a65dde"
     },
     {
       "path": "qcom/sm8750/adsp.b35",
-      "size": 172677,
-      "sha256": "6670abd6c08bdd162841028e9a095d7579aa5e678dd2c91796da84cc412cf108"
+      "size": 154044,
+      "sha256": "85f67d222a3f0811ee53b2a8e8995e090b5d05bf2a609b3f1f8400f124ced08b"
     },
     {
       "path": "qcom/sm8750/adsp.b36",
-      "size": 154044,
-      "sha256": "223282d471f55cfdd6fa3d50d10c77fd55b1ada990b87bba671f443cfa254b35"
+      "size": 170656,
+      "sha256": "63da18990c09de6e287939cb3901cb4e08188e04ec2ca2b16a8ffcfe84ce35e7"
     },
     {
       "path": "qcom/sm8750/adsp.b37",
-      "size": 170656,
-      "sha256": "0d8cf089f0b260b568c60e3690b165044171d87e17537a60bfcc32a4005f61d5"
+      "size": 16796,
+      "sha256": "f5d975419b94a6a16b4473838591c44f208ad93bf44a670e786b669d3fcc529e"
     },
     {
       "path": "qcom/sm8750/adsp.b38",
-      "size": 16796,
-      "sha256": "a5d3d06dc1bb53e576331239e4a79da89f28ca2dd041d35640151db97b45160d"
+      "size": 9144,
+      "sha256": "13bab2425aa7039a54ee5b7be1fffd847ff8646328d2c3ac79f6604c038cb024"
     },
     {
       "path": "qcom/sm8750/adsp.b39",
-      "size": 8960,
-      "sha256": "3b8f80262ddac3ffcdeb33c1ffe4956fc034b7181ca7f626eb3fad6e4775a291"
+      "size": 15556,
+      "sha256": "7f77aac58794e1936309eb8ad29aad4fb825e4ec32056adce91281a629885bdd"
     },
     {
       "path": "qcom/sm8750/adsp.b40",
-      "size": 15556,
-      "sha256": "bb58f42cb5137fc30d79b2993bdf82a57915a7a4de21736db177224d3e41b496"
+      "size": 55504,
+      "sha256": "c4cb0ee75ab505c5a4ad5e9a8e25cdbf594910e32f01976b4656af2c46543f24"
     },
     {
       "path": "qcom/sm8750/adsp.b41",
-      "size": 55504,
-      "sha256": "103f6acdf60596b928e4164523da4bc277af1018bfe43dbf32e315d745af4c9e"
+      "size": 298068,
+      "sha256": "620eddc0a15130fe004c67c80ddee442c5d1ec7e87876d4d80deb0c73c4ff739"
     },
     {
       "path": "qcom/sm8750/adsp.b42",
-      "size": 298068,
-      "sha256": "247d9809eaabcbc3bba316fc3e793a6b747561c7da4a48d763fe08491460bd9a"
+      "size": 5176,
+      "sha256": "974fcc6baddfa017bfe4f518140aa8afbb5930f73286117cdf345a29281b820f"
     },
     {
       "path": "qcom/sm8750/adsp.b43",
-      "size": 6634368,
-      "sha256": "801928090e759cc1c11472314b03b6d480cbd2c5349e6657b302d84e9e55ee2b"
+      "size": 6701408,
+      "sha256": "43a3f915fbad01abe0abb58014f514b1cd1dab83c42237a19a2dde4945229e60"
     },
     {
       "path": "qcom/sm8750/adsp.b44",
-      "size": 266248,
-      "sha256": "d8d9b1e129a378e1f85464aaa77273daf901753db10ee6ed54eecf353f6773b0"
+      "size": 270344,
+      "sha256": "81134bfd7bf32cef4eefaa53526e061a9cf84acc0f379b97f26794a4fa30fc85"
     },
     {
       "path": "qcom/sm8750/adsp.b45",
@@ -322,53 +282,48 @@
     },
     {
       "path": "qcom/sm8750/adsp.b46",
-      "size": 8748,
-      "sha256": "3c6ec19d82077084cb72fc07946d77d333ef165791a67bc466cc435c85f97805"
+      "size": 25352,
+      "sha256": "09523fdaef752dd11962f57e1c7deb7f62154349d122ef85e51f69d2d6b0105c"
     },
     {
       "path": "qcom/sm8750/adsp.b47",
-      "size": 2036,
-      "sha256": "e18485148b199b8ca90db53845c84f6ebe9fbac3f5d77c6d7eee29848bd08db6"
+      "size": 25888,
+      "sha256": "73ff5afdf669cc62838913571b799ddcca4fc4da5f929f7a4da9913f1006ad65"
     },
     {
       "path": "qcom/sm8750/adsp.b48",
       "size": 30328,
-      "sha256": "2cc6312be5bf1ffb48a1cad10fe59e9578f95c40a616354872e6c729aa952fce"
+      "sha256": "bf2c18e94b29a35c809cff62de33e8df6672d6fd3c16bb0fe946399292bda421"
     },
     {
       "path": "qcom/sm8750/adsp.b49",
-      "size": 384020,
-      "sha256": "6649b7805a8e80f1aa91f9877bd4b06dd68f12e8c3c3a4b9d7ce66be1beabec7"
+      "size": 469684,
+      "sha256": "4fa3483b983ce1e555dd41db27f05e5c9be93251d3cb69cd10504caf896186a3"
     },
     {
       "path": "qcom/sm8750/adsp.b50",
       "size": 10052,
-      "sha256": "8ccc958c8b779912ab77385dc9772450b77ad352d487b9d0baf2598f7316313a"
+      "sha256": "93df04cc75d439735a85ba7e4305381492e620646f8ddb58cfabe49f85b0ca0a"
     },
     {
       "path": "qcom/sm8750/adsp.b51",
-      "size": 19600,
-      "sha256": "03e41643018f980d6e196f1cb8f4b4a0b7ccfe8638bffde053b52090f6f17071"
+      "size": 73824,
+      "sha256": "64df2ce27eab5aa784aa6f89bff081efd053b1415e54755a2bcb99d3fed3d8ef"
     },
     {
       "path": "qcom/sm8750/adsp.b52",
-      "size": 84735,
-      "sha256": "154c0bcb282bd00bbb109ad505cab0a6efb5df123a6afe1a8a05ad0f0932e6fa"
+      "size": 82,
+      "sha256": "94464e9bb84450d284e13360d2057f25985991fb7e7bb1ed1bab151833e8fcb6"
     },
     {
       "path": "qcom/sm8750/adsp.b53",
-      "size": 53248,
-      "sha256": "1a18413ad8c0e4ec9f47488745f08310898e52140f3d3b24862b5fcbd03e6b0d"
-    },
-    {
-      "path": "qcom/sm8750/adsp.b55",
-      "size": 6440,
-      "sha256": "2913b80e7bf0eb0c4ec7f7a2140764318906b3ebbd04d1a3741f563f28da8a0c"
+      "size": 84735,
+      "sha256": "48a8b6250e9a65529d8cd5dfaa03c892e6a2d3545417462fd4f8412efab9d650"
     },
     {
       "path": "qcom/sm8750/adsp.mdt",
-      "size": 8284,
-      "sha256": "13db2aff1cfe6b5fcd449b225f88fb7815f6d4a00c0e9e346b473b103bac44ad"
+      "size": 8364,
+      "sha256": "739b196fdd0d21eab342293df73d5be74d43c716757aaf15ba64e74ed2d2bd1c"
     },
     {
       "path": "qcom/sm8750/adsp_dtb.b00",
@@ -378,17 +333,17 @@
     {
       "path": "qcom/sm8750/adsp_dtb.b01",
       "size": 159900,
-      "sha256": "9af42749afca0db7cbad24eb62678dac22ae7930d116eed82185f5d16e4e5fcf"
+      "sha256": "d83c49f65aac50d3f1de6bceccfaa7b53a89a77dbd69c9689f8cfe9333eb603d"
     },
     {
       "path": "qcom/sm8750/adsp_dtb.b02",
       "size": 3896,
-      "sha256": "38e4e8cbae6b35be50c118696658082b40cbd54b7b5fa6914eadd765ea53bc2b"
+      "sha256": "46026dabf36cb1393cbaf377ecc3be39fabae2cf3fa218f96a3a1cf8f43efdf5"
     },
     {
       "path": "qcom/sm8750/adsp_dtb.mdt",
       "size": 4044,
-      "sha256": "e09169764ce954e888316ff5b3a3de3c0db916673f312baf00ae0c12b9e6db63"
+      "sha256": "4420e55ba343265f6b9b9b06689f4fb66506321d39134342132302ce1c4046f4"
     }
   ]
 }

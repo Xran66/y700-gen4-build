@@ -86,7 +86,10 @@ jobs:
 
       - name: Build Image + dtb + boot.img
         env:
-          ALLOW_MISSING_FIRMWARE: ${{ github.event.inputs.allow_missing_firmware || '1' }}
+          # The device's own firmware is committed under inputs/firmware, so a
+          # normal push build expects a complete set. Set the input to '1' only
+          # when intentionally building a firmware-less bring-up image.
+          ALLOW_MISSING_FIRMWARE: ${{ github.event.inputs.allow_missing_firmware || '0' }}
           JOBS: ${{ github.event.inputs.jobs || '4' }}
         run: |
           chmod +x scripts/build-boot.sh
