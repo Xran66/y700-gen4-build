@@ -140,6 +140,10 @@ make -C sources/kernel O="$PROJECT/build/kernel" ARCH=arm64 LLVM=1 \
 # Ship the loadable modules too. A large part of the audio, camera and PMIC
 # stack is =m, so without an installed /lib/modules/<release> the running
 # system silently loses those drivers (sound card never registers, etc.).
+# modules.order is produced by the modules target; modules_install alone
+# fails with "No rule to make target 'modules.order'".
+make -C sources/kernel O="$PROJECT/build/kernel" ARCH=arm64 LLVM=1 \
+    -j"${JOBS:-12}" modules
 make -C sources/kernel O="$PROJECT/build/kernel" ARCH=arm64 LLVM=1 \
     -j"${JOBS:-12}" INSTALL_MOD_PATH="$PROJECT/build/modroot" INSTALL_MOD_STRIP=1 \
     modules_install
