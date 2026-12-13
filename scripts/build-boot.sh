@@ -136,6 +136,16 @@ fi
 make -C sources/kernel O="$PROJECT/build/kernel" ARCH=arm64 LLVM=1 olddefconfig
 make -C sources/kernel O="$PROJECT/build/kernel" ARCH=arm64 LLVM=1 \
     -j"${JOBS:-12}" Image qcom/sm8750-lenovo-elden.dtb
+
+# Ship the loadable modules too. A large part of the audio, camera and PMIC
+# stack is =m, so without an installed /lib/modules/<release> the running
+# system silently loses those drivers (sound card never registers, etc.).
+make -C sources/kernel O="$PROJECT/build/kernel" ARCH=arm64 LLVM=1 \
+    -j"${JOBS:-12}" INSTALL_MOD_PATH="$PROJECT/build/modroot" INSTALL_MOD_STRIP=1 \
+    modules_install
+tar -C build/modroot -czf artifacts/modules.tar.gz lib/modules
+ls -lh artifacts/modules.tar.gz
+
 cp build/kernel/arch/arm64/boot/Image artifacts/Image
 cp build/kernel/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb artifacts/sm8750-lenovo-elden.dtb
 cp build/kernel/.config artifacts/kernel.config
