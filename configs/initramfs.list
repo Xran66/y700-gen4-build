@@ -5,6 +5,11 @@ dir /etc 0555 0 0
 dir /lib 0555 0 0
 dir /lib/firmware 0555 0 0
 dir /lib/firmware/awinic 0555 0 0
+# The amplifier and haptics drivers are built in, so they probe long
+# before the root filesystem is mounted; their firmware has to be
+# in the initramfs or request_firmware fails with ENOENT.
+file /lib/firmware/awinic/y700-gen4-speakers.bin ${RESCUE_DIR}/speakers.bin 0444 0 0
+file /lib/firmware/awinic/y700-gen4-haptic.bin ${RESCUE_DIR}/haptic.bin 0444 0 0
 dir /lib/firmware/ath12k 0555 0 0
 dir /lib/firmware/ath12k/PEACH 0555 0 0
 dir /lib/firmware/ath12k/PEACH/hw2.0 0555 0 0
