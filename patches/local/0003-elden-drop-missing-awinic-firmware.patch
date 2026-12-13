@@ -20,23 +20,3 @@
  		reg = <0x5b>;
  
  		interrupts-extended = <&tlmm 95 IRQ_TYPE_EDGE_FALLING>;
-@@ -1509,9 +1507,8 @@
- 		compatible = "awinic,aw88461";
- 		reg = <0x34>;
- 		#sound-dai-cells = <0>;
- 		reset-gpios = <&tlmm 120 GPIO_ACTIVE_LOW>;
--		firmware-name = "awinic/y700-gen4-speakers.bin";
- 		awinic,audio-channel = <0>;
- 		sound-name-prefix = "Left";
- 	};
- 
-@@ -1519,9 +1516,8 @@
- 		compatible = "awinic,aw88461";
- 		reg = <0x37>;
- 		#sound-dai-cells = <0>;
- 		reset-gpios = <&tlmm 128 GPIO_ACTIVE_LOW>;
--		firmware-name = "awinic/y700-gen4-speakers.bin";
- 		awinic,audio-channel = <1>;
- 		sound-name-prefix = "Right";
- 	};
- };
