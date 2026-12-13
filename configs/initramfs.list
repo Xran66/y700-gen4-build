@@ -129,6 +129,12 @@ file /lib/firmware/qcom/sm8750/adsp.b25 ${FIRMWARE_DIR}/qcom/sm8750/adsp.b25 044
 file /lib/firmware/qcom/sm8750/adsp.b26 ${FIRMWARE_DIR}/qcom/sm8750/adsp.b26 0444 0 0
 file /lib/firmware/qcom/sm8750/adsp.b27 ${FIRMWARE_DIR}/qcom/sm8750/adsp.b27 0444 0 0
 file /lib/firmware/qcom/sm8750/adsp.b28 ${FIRMWARE_DIR}/qcom/sm8750/adsp.b28 0444 0 0
+# These three pieces are absent from the firmware set the build extracts from
+# the vendor image, and the loader stops at the first missing one, so the ADSP
+# never comes up on the first try and the sound card finds no APM service.
+file /lib/firmware/qcom/sm8750/adsp.b30 ${RESCUE_DIR}/adsp/adsp.b30 0444 0 0
+file /lib/firmware/qcom/sm8750/adsp.b54 ${RESCUE_DIR}/adsp/adsp.b54 0444 0 0
+file /lib/firmware/qcom/sm8750/adsp.b56 ${RESCUE_DIR}/adsp/adsp.b56 0444 0 0
 file /lib/firmware/qcom/sm8750/adsp.b31 ${FIRMWARE_DIR}/qcom/sm8750/adsp.b31 0444 0 0
 file /lib/firmware/qcom/sm8750/adsp.b32 ${FIRMWARE_DIR}/qcom/sm8750/adsp.b32 0444 0 0
 file /lib/firmware/qcom/sm8750/adsp.b33 ${FIRMWARE_DIR}/qcom/sm8750/adsp.b33 0444 0 0
