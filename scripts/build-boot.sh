@@ -51,15 +51,19 @@ PY
 # Board fix applied after the pinned-tree verification: the upstream DTS
 # hardcodes a RAM map captured on a 16 GB unit, which declares an 8 GiB range
 # that does not exist on this 12 GB tablet.
-local_patch=patches/local/0001-elden-12gb-memory.patch
-if [[ -f "$local_patch" ]]; then
+# Every patch in patches/local applies in numeric order: board fixes first,
+# then the device tree additions (audio codec, USB-C audio path).
+shopt -s nullglob
+for local_patch in "$PROJECT"/patches/local/*.patch; do
+    local_patch=${local_patch#"$PROJECT"/}
     if git -C sources/kernel apply --check "$PROJECT/$local_patch" 2>/dev/null; then
         git -C sources/kernel apply "$PROJECT/$local_patch"
         echo "applied local patch: $local_patch"
     else
         echo "local patch not applicable (already applied?): $local_patch"
     fi
-fi
+done
+shopt -u nullglob
 
 # BusyBox is built from public source; no private binary payload is required.
 archive=build/busybox-1.36.1.tar.bz2

@@ -1,0 +1,209 @@
+--- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
++++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+@@ -483,6 +483,55 @@
+ 		};
+ 	};
+ 
++	/*
++	 * WCD9395 audio codec. The speakers run off the awinic amplifiers on
++	 * Secondary MI2S; this codec carries the headset jack, the USB-C headphone
++	 * path and the microphones.
++	 */
++	wcd939x: audio-codec {
++		compatible = "qcom,wcd9395-codec", "qcom,wcd9390-codec";
++		pinctrl-0 = <&wcd_default>;
++		pinctrl-names = "default";
++		reset-gpios = <&tlmm 101 GPIO_ACTIVE_LOW>;
++
++		vdd-buck-supply = <&vreg_l15b_1p8>;
++		vdd-rxtx-supply = <&vreg_l15b_1p8>;
++		vdd-io-supply = <&vreg_l15b_1p8>;
++		vdd-px-supply = <&vreg_l15b_1p8>;
++		vdd-mic-bias-supply = <&vreg_bob1>;
++
++		/* Microphone bias voltages from the stock board configuration. */
++		qcom,micbias1-microvolt = <2000000>;
++		qcom,micbias2-microvolt = <2700000>;
++		qcom,micbias3-microvolt = <1800000>;
++		qcom,micbias4-microvolt = <2000000>;
++		qcom,mbhc-buttons-vthreshold-microvolt = <75000 150000 237000 500000
++						500000 500000 500000 500000>;
++		qcom,mbhc-headset-vthreshold-microvolt = <2300000>;
++		qcom,mbhc-headphone-vthreshold-microvolt = <50000>;
++		qcom,hphl-jack-type-normally-closed;
++		qcom,ground-jack-type-normally-closed;
++		qcom,rx-device = <&wcd_rx>;
++		qcom,tx-device = <&wcd_tx>;
++		#sound-dai-cells = <1>;
++		mode-switch;
++
++		port {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			wcd939x_usb: endpoint@0 {
++				reg = <0>;
++				remote-endpoint = <&fsa4480_audio>;
++			};
++
++			wcd939x_usb_hs: endpoint@1 {
++				reg = <1>;
++				remote-endpoint = <&fsa4480_hs_audio>;
++			};
++		};
++	};
++
+ 	sound {
+ 		compatible = "qcom,sm8750-sndcard", "qcom,sm8450-sndcard";
+ 		model = "Lenovo-Y700-Gen4";
+@@ -490,7 +539,18 @@
+ 		pinctrl-0 = <&secondary_mi2s_default>;
+ 		widgets = "Speaker", "Left Speaker", "Speaker", "Right Speaker";
+ 		audio-routing = "Left Speaker", "Left OUT",
+-				"Right Speaker", "Right OUT";
++				"Right Speaker", "Right OUT",
++				"IN1_HPHL", "HPHL_OUT",
++				"IN2_HPHR", "HPHR_OUT",
++				"AMIC1", "MIC BIAS1",
++				"AMIC2", "MIC BIAS2",
++				"AMIC3", "MIC BIAS3",
++				"AMIC4", "MIC BIAS4",
++				"AMIC5", "MIC BIAS4",
++				"TX SWR_INPUT0", "ADC1_OUTPUT",
++				"TX SWR_INPUT1", "ADC2_OUTPUT",
++				"TX SWR_INPUT2", "ADC3_OUTPUT",
++				"TX SWR_INPUT3", "ADC4_OUTPUT";
+ 
+ 		mi2s-dai-link {
+ 			link-name = "Secondary MI2S";
+@@ -500,6 +560,54 @@
+ 			codec {
+ 				sound-dai = <&speaker_left>, <&speaker_right>;
+ 			};
++			platform {
++				sound-dai = <&q6apm>;
++			};
++		};
++
++		dp-dai-link {
++			link-name = "DisplayPort Playback";
++
++			cpu {
++				sound-dai = <&q6apmbedai DISPLAY_PORT_RX_0>;
++			};
++
++			codec {
++				sound-dai = <&mdss_dp0>;
++			};
++
++			platform {
++				sound-dai = <&q6apm>;
++			};
++		};
++
++		wcd-capture-dai-link {
++			link-name = "WCD Capture";
++
++			cpu {
++				sound-dai = <&q6apmbedai TX_CODEC_DMA_TX_3>;
++			};
++
++			codec {
++				sound-dai = <&wcd939x 1>, <&swr2 0>, <&lpass_txmacro 0>;
++			};
++
++			platform {
++				sound-dai = <&q6apm>;
++			};
++		};
++
++		wcd-playback-dai-link {
++			link-name = "WCD Playback";
++
++			cpu {
++				sound-dai = <&q6apmbedai RX_CODEC_DMA_RX_0>;
++			};
++
++			codec {
++				sound-dai = <&wcd939x 0>, <&swr1 0>, <&lpass_rxmacro 0>;
++			};
++
+ 			platform {
+ 				sound-dai = <&q6apm>;
+ 			};
+@@ -1318,8 +1426,17 @@
+ 		orientation-switch;
+ 
+ 		port {
+-			fsa4480_hs_sbu_mux: endpoint {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			fsa4480_hs_sbu_mux: endpoint@0 {
++				reg = <0>;
+ 				remote-endpoint = <&pmic_glink_hs_sbu>;
++			};
++
++			fsa4480_hs_audio: endpoint@1 {
++				reg = <1>;
++				remote-endpoint = <&wcd939x_usb_hs>;
+ 			};
+ 		};
+ 	};
+@@ -1334,8 +1451,17 @@
+ 		orientation-switch;
+ 
+ 		port {
+-			fsa4480_sbu_mux: endpoint {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			fsa4480_sbu_mux: endpoint@0 {
++				reg = <0>;
+ 				remote-endpoint = <&pmic_glink_sbu>;
++			};
++
++			fsa4480_audio: endpoint@1 {
++				reg = <1>;
++				remote-endpoint = <&wcd939x_usb>;
+ 			};
+ 		};
+ 	};
+@@ -2004,6 +2130,13 @@
+ 	/* reserved for secure world */
+ 	gpio-reserved-ranges = <39 1>, <74 1>;
+ 
++	wcd_default: wcd-reset-n-state {
++		pins = "gpio101";
++		function = "gpio";
++		drive-strength = <16>;
++		bias-disable;
++	};
++
+ 	camera_pmic_default: camera-pmic-default-state {
+ 		pins = "gpio126";
+ 		function = "gpio";
+@@ -2357,3 +2490,23 @@
+ &apps_smmu {
+ 	qcom,preserve-boot-mappings;
+ };
++
++&swr1 {
++	status = "okay";
++
++	wcd_rx: codec@0,4 {
++		compatible = "sdw20217010e00";
++		reg = <0 4>;
++		qcom,rx-port-mapping = <1 2 3 4 5 9>;
++	};
++};
++
++&swr2 {
++	status = "okay";
++
++	wcd_tx: codec@0,3 {
++		compatible = "sdw20217010e00";
++		reg = <0 3>;
++		qcom,tx-port-mapping = <2 2 3 4>;
++	};
++};
