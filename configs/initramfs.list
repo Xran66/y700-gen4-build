@@ -32,6 +32,48 @@ file /init ${PROJECT}/initramfs/init 0555 0 0
 file /bin/busybox ${BUSYBOX} 0555 0 0
 slink /bin/sh /bin/busybox 0777 0 0
 slink /sbin/init /init 0777 0 0
+dir /tmp 0755 0 0
+dir /proc 0755 0 0
+dir /sys 0755 0 0
+dir /dev 0755 0 0
+dir /mnt 0755 0 0
+slink /bin/mkdir /bin/busybox 0777 0 0
+slink /bin/ls /bin/busybox 0777 0 0
+slink /bin/cat /bin/busybox 0777 0 0
+slink /bin/mount /bin/busybox 0777 0 0
+slink /bin/umount /bin/busybox 0777 0 0
+slink /bin/sleep /bin/busybox 0777 0 0
+slink /bin/dd /bin/busybox 0777 0 0
+slink /bin/echo /bin/busybox 0777 0 0
+slink /bin/tr /bin/busybox 0777 0 0
+slink /bin/cut /bin/busybox 0777 0 0
+slink /bin/grep /bin/busybox 0777 0 0
+slink /bin/seq /bin/busybox 0777 0 0
+slink /bin/blockdev /bin/busybox 0777 0 0
+slink /bin/readlink /bin/busybox 0777 0 0
+slink /bin/dirname /bin/busybox 0777 0 0
+slink /bin/reboot /bin/busybox 0777 0 0
+slink /bin/poweroff /bin/busybox 0777 0 0
+slink /bin/setsid /bin/busybox 0777 0 0
+slink /bin/vi /bin/busybox 0777 0 0
+slink /bin/df /bin/busybox 0777 0 0
+slink /bin/free /bin/busybox 0777 0 0
+slink /bin/dmesg /bin/busybox 0777 0 0
+slink /bin/tar /bin/busybox 0777 0 0
+slink /bin/gzip /bin/busybox 0777 0 0
+slink /bin/ln /bin/busybox 0777 0 0
+slink /bin/rm /bin/busybox 0777 0 0
+slink /bin/cp /bin/busybox 0777 0 0
+slink /bin/mv /bin/busybox 0777 0 0
+slink /bin/sync /bin/busybox 0777 0 0
+slink /bin/ps /bin/busybox 0777 0 0
+slink /bin/head /bin/busybox 0777 0 0
+slink /bin/tail /bin/busybox 0777 0 0
+slink /bin/wc /bin/busybox 0777 0 0
+slink /bin/test /bin/busybox 0777 0 0
+slink /bin/stat /bin/busybox 0777 0 0
+slink /bin/chmod /bin/busybox 0777 0 0
+slink /bin/chroot /bin/busybox 0777 0 0
 nod /dev/console 0600 0 0 c 5 1
 nod /dev/null 0666 0 0 c 1 3
 nod /dev/tty 0666 0 0 c 5 0

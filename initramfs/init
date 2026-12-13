@@ -40,10 +40,10 @@ say "proc/sys/dev mounted"
 # Get the serial console up before anything can go wrong. Capture the output
 # rather than piping it: the exit status of a pipeline is the last command's,
 # so `... | while read` would always report success.
-if "$BB" sh /bin/rescue setup >/tmp/gadget.log 2>&1; then
+if "$BB" sh /bin/rescue setup >/dev/gadget.log 2>&1; then
     say "gadget ready"
 else
-    say "gadget FAILED: $("$BB" tr '\n' ' ' </tmp/gadget.log)"
+    say "gadget FAILED: $("$BB" tr '\n' ' ' </dev/gadget.log)"
 fi
 
 selector=PARTLABEL=rootfs

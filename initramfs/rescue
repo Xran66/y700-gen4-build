@@ -13,19 +13,19 @@ MODE=${1:-shell}
     "$BB" mount -t configfs none /sys/kernel/config 2>/dev/null
 [ -d /sys/kernel/config/usb_gadget ] || { echo "configfs usb_gadget missing" >&2; exit 1; }
 
-mkdir -p "$G"
+"$BB" mkdir -p "$G"
 echo 0x1d6b > "$G/idVendor"
 echo 0x0104 > "$G/idProduct"
-mkdir -p "$G/strings/0x409"
+"$BB" mkdir -p "$G/strings/0x409"
 echo "Y700GEN4" > "$G/strings/0x409/serialnumber"
 echo "Lenovo" > "$G/strings/0x409/manufacturer"
 echo "Y700 Linux" > "$G/strings/0x409/product"
-mkdir -p "$G/configs/c.1/strings/0x409"
+"$BB" mkdir -p "$G/configs/c.1/strings/0x409"
 echo "acm" > "$G/configs/c.1/strings/0x409/configuration"
 echo 250 > "$G/configs/c.1/MaxPower"
 
-mkdir -p "$G/functions/acm.GS0" || { echo "ACM function unavailable" >&2; exit 2; }
-ln -sf "$G/functions/acm.GS0" "$G/configs/c.1/"
+"$BB" mkdir -p "$G/functions/acm.GS0" || { echo "ACM function unavailable" >&2; exit 2; }
+"$BB" ln -sf "$G/functions/acm.GS0" "$G/configs/c.1/"
 
 UDC=$("$BB" ls /sys/class/udc 2>/dev/null | head -1)
 [ -n "$UDC" ] || { echo "no UDC (dwc3 not in peripheral mode?)" >&2; exit 3; }
