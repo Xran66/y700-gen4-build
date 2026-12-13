@@ -1,3 +1,23 @@
-# Never let git rewrite bytes in this repo: firmware blobs and shell scripts
-# are both checksum-verified.
-* -text
+# Firmware blobs are checksum-verified: never touch their bytes.
+inputs/firmware/** -text
+*.bin -text
+*.fw -text
+*.mdt -text
+*.mbn -text
+*.tlv -text
+*.elf -text
+*.b[0-9][0-9] -text
+
+# Scripts, configs and workflow files must be LF in the repo regardless of the
+# host they were authored on, or bash/sed break on the Linux runners.
+*.sh    text eol=lf
+*.py    text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.txt   text eol=lf
+*.list  text eol=lf
+*.dts   text eol=lf
+*.dtsi  text eol=lf
+*.patch text eol=lf
+initramfs/* text eol=lf
+configs/*   text eol=lf
