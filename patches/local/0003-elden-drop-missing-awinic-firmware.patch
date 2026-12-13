@@ -1,0 +1,42 @@
+--- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
++++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+@@ -1475,9 +1475,8 @@
+ 	status = "okay";
+ 
+ 	haptics_left: haptic-controller@5a {
+ 		compatible = "awinic,aw86937";
+-		firmware-name = "awinic/y700-gen4-haptic.bin";
+ 		awinic,ram-waveform-index = <4>;
+ 		reg = <0x5a>;
+ 
+ 		interrupts-extended = <&tlmm 99 IRQ_TYPE_EDGE_FALLING>;
+@@ -1489,9 +1488,8 @@
+ 	};
+ 
+ 	haptics_right: haptic-controller@5b {
+ 		compatible = "awinic,aw86937";
+-		firmware-name = "awinic/y700-gen4-haptic.bin";
+ 		awinic,ram-waveform-index = <4>;
+ 		reg = <0x5b>;
+ 
+ 		interrupts-extended = <&tlmm 95 IRQ_TYPE_EDGE_FALLING>;
+@@ -1509,9 +1507,8 @@
+ 		compatible = "awinic,aw88461";
+ 		reg = <0x34>;
+ 		#sound-dai-cells = <0>;
+ 		reset-gpios = <&tlmm 120 GPIO_ACTIVE_LOW>;
+-		firmware-name = "awinic/y700-gen4-speakers.bin";
+ 		awinic,audio-channel = <0>;
+ 		sound-name-prefix = "Left";
+ 	};
+ 
+@@ -1519,9 +1516,8 @@
+ 		compatible = "awinic,aw88461";
+ 		reg = <0x37>;
+ 		#sound-dai-cells = <0>;
+ 		reset-gpios = <&tlmm 128 GPIO_ACTIVE_LOW>;
+-		firmware-name = "awinic/y700-gen4-speakers.bin";
+ 		awinic,audio-channel = <1>;
+ 		sound-name-prefix = "Right";
+ 	};
+ };
