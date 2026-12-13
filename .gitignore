@@ -1,0 +1,12 @@
+/build/
+/inputs/
+/artifacts/
+/sources/
+__pycache__/
+*.pyc
+
+# never commit signing material or credentials
+*.pem
+*.pk8
+*.key
+.env

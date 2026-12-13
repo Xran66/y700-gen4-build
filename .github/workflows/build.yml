@@ -1,0 +1,109 @@
+name: build-boot
+
+on:
+  workflow_dispatch:
+    inputs:
+      allow_missing_firmware:
+        description: 'Build without device firmware (bring-up only, no DSP/GPU/WiFi/BT)'
+        type: choice
+        options: ['1', '0']
+        default: '1'
+      jobs:
+        description: 'make -j'
+        default: '4'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'configs/**'
+      - '.github/workflows/**'
+
+concurrency:
+  group: build-boot-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # x86_64 runner + clang cross compile: this is the configuration the
+    # upstream build docs describe, and it does not depend on arm64 runner
+    # availability on the account.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+                      /opt/hostedtoolcache/CodeQL /usr/local/share/boost \
+                      "$AGENT_TOOLSDIRECTORY" 2>/dev/null || true
+          sudo apt-get clean
+          df -h / && nproc && free -h
+
+      - name: Host packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            build-essential git python3 curl wget bzip2 xz-utils cpio zstd lz4 \
+            flex bison bc m4 pkg-config libssl-dev libelf-dev dwarves \
+            gcc-aarch64-linux-gnu libc6-dev-arm64-cross \
+            device-tree-compiler libarchive-tools
+
+      - name: LLVM 21 (tested upstream version)
+        run: |
+          set -e
+          curl -fsSL https://apt.llvm.org/llvm.sh -o /opt/llvm.sh
+          sudo bash /opt/llvm.sh 21 all
+          echo "/usr/lib/llvm-21/bin" >> "$GITHUB_PATH"
+          export PATH="/usr/lib/llvm-21/bin:$PATH"
+          clang --version | head -2
+          ld.lld --version
+          llvm-ar --version | head -1
+
+      - name: mkbootimg
+        run: |
+          set -e
+          if ! command -v mkbootimg >/dev/null; then
+            sudo apt-get install -y -qq mkbootimg || true
+          fi
+          if ! command -v mkbootimg >/dev/null; then
+            git clone --depth 1 \
+              https://android.googlesource.com/platform/system/tools/mkbootimg \
+              /opt/mkbootimg
+            sudo ln -sf /opt/mkbootimg/mkbootimg.py /usr/local/bin/mkbootimg
+          fi
+          mkbootimg --help | head -2
+
+      - name: Fetch pinned kernel source
+        run: python3 scripts/fetch-sources.py kernel
+
+      - name: Build Image + dtb + boot.img
+        env:
+          ALLOW_MISSING_FIRMWARE: ${{ github.event.inputs.allow_missing_firmware || '1' }}
+          JOBS: ${{ github.event.inputs.jobs || '4' }}
+        run: |
+          chmod +x scripts/build-boot.sh
+          bash scripts/build-boot.sh
+
+      - name: Report
+        if: always()
+        run: |
+          echo "== artifacts =="
+          ls -la artifacts 2>/dev/null || true
+          cat artifacts/SHA256SUMS 2>/dev/null || true
+          echo "== disk =="
+          df -h /
+          echo "== missing firmware =="
+          wc -l build/missing-firmware.txt 2>/dev/null || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: y700-gen4-boot-${{ github.run_number }}
+          path: |
+            artifacts/
+            build/missing-firmware.txt
+          retention-days: 30
+          if-no-files-found: warn
