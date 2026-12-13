@@ -81,6 +81,30 @@ jobs:
           sudo chmod +x /usr/local/bin/mkbootimg
           mkbootimg --help | head -2
 
+      # ccache, reached through a shim named 'clang' so the upstream build
+      # script's hardcoded LLVM=1 (which forces CC=clang) picks it up without
+      # patching the script. CCACHE_PATH keeps ccache from re-finding the shim.
+      - name: ccache
+        run: |
+          sudo apt-get install -y -qq ccache
+          sudo mkdir -p /opt/ccache-shim
+          sudo ln -sf /usr/bin/ccache /opt/ccache-shim/clang
+          echo "/opt/ccache-shim" >> "$GITHUB_PATH"
+          ccache --max-size=4G
+          ccache --version | head -1
+
+      - name: Restore ccache
+        uses: actions/cache@v4
+        with:
+          path: ~/.ccache
+          # New key every run (caches are immutable), restore-keys grab the
+          # newest earlier cache with the same source/config fingerprint so a
+          # no-op rebuild hits ~100% and a config tweak still hits most objects.
+          key: ccache-${{ runner.os }}-${{ hashFiles('sources.json','configs/kernel.config') }}-${{ github.run_id }}
+          restore-keys: |
+            ccache-${{ runner.os }}-${{ hashFiles('sources.json','configs/kernel.config') }}-
+            ccache-${{ runner.os }}-
+
       - name: Fetch pinned kernel source
         run: python3 scripts/fetch-sources.py kernel
 
@@ -91,9 +115,14 @@ jobs:
           # when intentionally building a firmware-less bring-up image.
           ALLOW_MISSING_FIRMWARE: ${{ github.event.inputs.allow_missing_firmware || '0' }}
           JOBS: ${{ github.event.inputs.jobs || '4' }}
+          CCACHE_DIR: /home/runner/.ccache
+          CCACHE_PATH: /usr/lib/llvm-21/bin
+          CCACHE_MAXSIZE: 4G
         run: |
           chmod +x scripts/build-boot.sh
           bash scripts/build-boot.sh
+          echo "== ccache =="
+          ccache --show-stats || true
 
       - name: Sign boot.img with the device-trusted testkey
         run: |
