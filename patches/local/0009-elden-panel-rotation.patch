@@ -8,7 +8,7 @@
 +		 * orientation, which the connector has to report so the compositor
 +		 * turns everything around it.
 +		 */
-+		rotation = <90>;
++		rotation = <270>;
 +
  		reset-gpios = <&tlmm 98 GPIO_ACTIVE_LOW>;
  
