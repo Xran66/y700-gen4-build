@@ -1,0 +1,25 @@
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36536.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
+@@ -164,6 +164,7 @@
+ {
+ 	struct novatek *ctx = to_novatek(panel);
+ 	const struct panel_desc *desc = ctx->desc;
++	enum drm_panel_orientation orientation;
+ 	int i;
+ 
+ 	for (i = 0; i < desc->num_modes; i++) {
+@@ -189,6 +190,14 @@
+ 	connector->display_info.height_mm = desc->height_mm;
+ 	connector->display_info.bpc = desc->bpc;
+ 
++	/*
++	 * msm attaches this panel directly instead of through a panel bridge,
++	 * so nothing else would ever hand the rotation from device tree to the
++	 * connector: publish it here, where the connector is available.
++	 */
++	if (of_drm_get_panel_orientation(panel->dev->of_node, &orientation) == 0)
++		drm_connector_set_panel_orientation(connector, orientation);
++
+ 	return desc->num_modes;
+ }
+ 
