@@ -1,0 +1,27 @@
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36536.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
+@@ -192,11 +192,24 @@
+ 	return desc->num_modes;
+ }
+ 
++static enum drm_panel_orientation novatek_get_orientation(struct drm_panel *panel)
++{
++	enum drm_panel_orientation orientation;
++	int ret;
++
++	ret = of_drm_get_panel_orientation(panel->dev->of_node, &orientation);
++	if (ret < 0)
++		return DRM_MODE_PANEL_ORIENTATION_UNKNOWN;
++
++	return orientation;
++}
++
+ static const struct drm_panel_funcs novatek_panel_funcs = {
+ 	.prepare = novatek_prepare,
+ 	.enable = novatek_enable,
+ 	.unprepare = novatek_unprepare,
+ 	.get_modes = novatek_get_modes,
++	.get_orientation = novatek_get_orientation,
+ };
+ 
+ static int novatek_bl_update_status(struct backlight_device *bl)
