@@ -1,0 +1,17 @@
+--- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
++++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+@@ -1642,8 +1642,13 @@
+ 	iommus = <&apps_smmu 0x800 0x2>;
+ };
+ 
++/*
++ * The internal panel is on DSI; nothing uses the USB-C DisplayPort, and its
++ * connector probe touches the DP controller after MDSS runtime suspend, which
++ * hangs the machine when the display wakes. Leave it unprobed.
++ */
+ &mdss_dp0 {
+-	status = "okay";
++	status = "disabled";
+ };
+ 
+ &mdss_dp0_out {
