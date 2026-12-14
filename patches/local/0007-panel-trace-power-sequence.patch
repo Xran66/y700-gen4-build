@@ -1,0 +1,65 @@
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36536.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
+@@ -92,19 +92,28 @@
+ 	struct device *dev = &dsi->dev;
+ 	int ret;
+ 
++	dev_info(dev, "prepare: enabling supplies\n");
+ 	ret = regulator_bulk_enable(ARRAY_SIZE(novatek_supplies),
+ 				    ctx->supplies);
+-	if (ret < 0)
++	if (ret < 0) {
++		dev_err(dev, "prepare: supplies failed: %d\n", ret);
+ 		return ret;
++	}
++	dev_info(dev, "prepare: supplies on\n");
+ 
++	dev_info(dev, "prepare: resetting\n");
+ 	novatek_reset(ctx);
++	dev_info(dev, "prepare: reset done\n");
+ 
++	dev_info(dev, "prepare: init sequence\n");
+ 	ret = ctx->desc->init_sequence(&dsi_ctx);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Failed to initialize panel: %d\n", ret);
+ 		goto power_off;
+ 	}
++	dev_info(dev, "prepare: init sequence done\n");
+ 
++	dev_info(dev, "prepare: dsc pps\n");
+ 	drm_dsc_pps_payload_pack(&pps, &ctx->dsc);
+ 	mipi_dsi_picture_parameter_set_multi(&dsi_ctx, &pps);
+ 	mipi_dsi_compression_mode_multi(&dsi_ctx, true);
+@@ -112,10 +121,13 @@
+ 	ret = dsi_ctx.accum_err;
+ 	if (ret)
+ 		goto power_off;
++	dev_info(dev, "prepare: dsc pps done\n");
+ 
++	dev_info(dev, "prepare: backlight on\n");
+ 	ret = backlight_enable(ctx->backlight);
+ 	if (ret)
+ 		goto power_off;
++	dev_info(dev, "prepare: done\n");
+ 
+ 	return 0;
+ 
+@@ -147,14 +159,18 @@
+ 	struct device *dev = &dsi->dev;
+ 	int ret;
+ 
++	dev_info(dev, "unprepare: backlight off\n");
+ 	backlight_disable(ctx->backlight);
+ 
++	dev_info(dev, "unprepare: display off\n");
+ 	ret = novatek_off(&dsi_ctx);
+ 	if (ret < 0)
+ 		dev_err(dev, "Failed to un-initialize panel: %d\n", ret);
+ 
++	dev_info(dev, "unprepare: supplies off\n");
+ 	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
+ 	regulator_bulk_disable(ARRAY_SIZE(novatek_supplies), ctx->supplies);
++	dev_info(dev, "unprepare: done\n");
+ 
+ 	return 0;
+ }
